@@ -4,18 +4,17 @@ import path from 'node:path';
 import type { FullConfig, FullResult, Reporter } from '@playwright/test/reporter';
 
 /**
- * Adds a `startTime` (ISO 8601, UTC) to Playwright's `.last-run.json`.
+ * Adds a `startTime` to Playwright's `.last-run.json`.
  *
  * Playwright writes that file ({ status, failedTests }) in its own `onEnd` and has no option to
  * extend it, so this reporter patches the file in `onExit`, which runs after every reporter's
- * `onEnd`. `--last-failed` only reads `failedTests`, so the extra key is safe.
+ * `onEnd`.
  */
 export default class LastRunDatetimeReporter implements Reporter {
   private lastRunFile?: string;
   private startTime?: Date;
 
-  // This reporter prints nothing. Without this, Playwright assumes it does and skips its default
-  // terminal reporter, so the per-test progress and "N passed" summary disappear.
+  // Prints the default testing output to the terminal
   printsToStdio() {
     return false;
   }
