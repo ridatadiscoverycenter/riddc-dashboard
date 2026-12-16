@@ -53,6 +53,6 @@ test('fetchOsomBuoyData', async () => {
   await expect(buoyData.length).toBeGreaterThan(0);
   await expect(buoyData[0]).toBeInstanceOf(Object);
   await expect(Object.keys(buoyData[0]).sort()).toMatchObject(
-    ['variable', 'stationName', 'units', 'value'].sort()
+    ['variable', 'stationName', 'units', 'value', 'time'].sort()
   );
 });
