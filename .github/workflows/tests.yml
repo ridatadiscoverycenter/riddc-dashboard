@@ -31,11 +31,11 @@ jobs:
       - run: npm ci
 
       # The tests only call the data fetching helpers and never use `page` or `browser`, so no
-      # browsers are installed. If a test that needs one is added, add a step before this one:
-      #   npx playwright install --with-deps chromium
+      # browsers are installed.
       - name: Run Playwright tests
         run: npm test
 
+      # Upload the test report as an artifact only if the tests fail
       - name: Upload test report
         if: failure()
         uses: actions/upload-artifact@v4
