@@ -14,7 +14,7 @@ export default class LastRunDatetimeReporter implements Reporter {
   private lastRunFile?: string;
   private startTime?: Date;
 
-  // Prints the default testing output to the terminal
+  // Returning false here lets Playwright add its default line/dot reporter for terminal output
   printsToStdio() {
     return false;
   }
