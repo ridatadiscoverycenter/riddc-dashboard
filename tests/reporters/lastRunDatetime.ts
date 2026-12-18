@@ -21,6 +21,7 @@ export default class LastRunDatetimeReporter implements Reporter {
 
   onBegin(config: FullConfig) {
     // Same location Playwright uses: the env override, otherwise the first project's outputDir
+    // Only works because all the browser projects share `test-results` as their output directory
     const override = process.env.PLAYWRIGHT_LAST_RUN_OUTPUT_FILE;
     this.lastRunFile = override
       ? path.resolve(process.cwd(), override)
