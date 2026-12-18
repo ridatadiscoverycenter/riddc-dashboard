@@ -1,0 +1,47 @@
+name: Run PlaywrightTests
+
+on: pull_request
+
+permissions:
+  contents: read
+
+# Only the latest push to a PR needs to be tested
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Don't install git hooks during `npm ci`
+      HUSKY: 0
+      # Never try to serve the HTML report
+      PLAYWRIGHT_HTML_OPEN: never
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Keep in sync with the Node version in the Dockerfile
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # The tests only call the data fetching helpers and never use `page` or `browser`, so no
+      # browsers are installed.
+      - name: Run Playwright tests
+        run: npm test
+
+      # Upload the test report as an artifact only if the tests fail
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
