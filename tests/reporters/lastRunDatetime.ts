@@ -76,6 +76,13 @@ export default class LastRunDatetimeReporter implements Reporter {
   }
 }
 
+/** Readable name for a test: `[project] › file › describe blocks › title` (e.g. `[webkit] › a.spec.ts › my test`) */
+function formatTitle(test: TestCase) {
+  // titlePath() is ['', projectName, file, ...describe blocks, test title]
+  const [, project, ...rest] = test.titlePath();
+  return `[${project}] › ${rest.join(' › ')}`;
+}
+
 /** Short commit hash, or undefined outside a git checkout. Untracked files don't count as dirty. */
 function getCommit() {
   try {
