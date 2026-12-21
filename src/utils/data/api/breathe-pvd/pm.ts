@@ -23,7 +23,7 @@ const ZodFetchedPmSensor = z.object({
   pm1: z.number(),
   pm10: z.number(),
   ws: z.number(),
-  timestamp: z.string().datetime({ local: true }),
+  timestamp_utc: z.iso.datetime(),
   sn: z.string(),
   'geo.lat': z.number(),
   'geo.lon': z.number(),
@@ -40,6 +40,7 @@ export async function fetchPmData(ids: string[], startDate: Date, endDate: Date)
         )
     )
   );
+
   const flattenedData = fetchedData.flat();
   if (validateFetchedData(flattenedData)) {
     return (flattenedData as FetchedPmSensor[]).map(formatFetchedData);
@@ -68,7 +69,7 @@ function formatFetchedData(fetchedData: FetchedPmSensor) {
     sensorName: sensors[id].description,
     latitude: fetchedData['geo.lat'],
     longitude: fetchedData['geo.lon'],
-    time: new Date(fetchedData.timestamp),
+    time: new Date(fetchedData.timestamp_utc),
     pm1: fetchedData.pm1,
     pm25: fetchedData.pm25,
     pm10: fetchedData.pm10,
